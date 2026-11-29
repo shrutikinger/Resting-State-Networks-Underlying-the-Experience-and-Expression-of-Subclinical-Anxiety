@@ -14,8 +14,6 @@
 %   - Figure replicating Figure 2B
 %
 % DATE: 24 September 2026
-% MANUSCRIPT: 
-% -------------------------------------------------------------------------
 
 clearvars
 clc
