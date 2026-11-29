@@ -14,10 +14,7 @@
 % OUTPUT:
 %   - Figure replicating Figure S1
 %
-% AUTHOR: Shruti Kinger <shrutik@iiitd.ac.in>
 % DATE: 20 April 2026
-% MANUSCRIPT:
-% -------------------------------------------------------------------------
 
 clearvars;
 close all;
