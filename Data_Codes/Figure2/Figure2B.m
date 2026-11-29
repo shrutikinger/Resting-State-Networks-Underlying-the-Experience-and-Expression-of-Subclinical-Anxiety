@@ -13,7 +13,6 @@
 % OUTPUT:
 %   - Figure replicating Figure 2B
 %
-% AUTHOR: Shruti Kinger <shrutik@iiitd.ac.in>
 % DATE: 24 September 2026
 % MANUSCRIPT: 
 % -------------------------------------------------------------------------
