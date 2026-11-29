@@ -14,10 +14,8 @@
 % OUTPUT:
 %   - Figure replicating Figure 2C
 %
-% AUTHOR: Shruti Kinger <shrutik@iiitd.ac.in>
 % DATE:  24 September 2026
-% MANUSCRIPT: 
-% -------------------------------------------------------------------------
+
 clearvars
 clc
 
