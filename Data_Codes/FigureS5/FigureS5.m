@@ -16,10 +16,7 @@
 %   - Figure replicating Figure S5
 %   - Statistical results 
 %
-% AUTHOR: Shruti Kinger <shrutik@iiitd.ac.in>
 % DATE: 20 April 2026
-% MANUSCRIPT: 
-% -------------------------------------------------------------------------
 
 clearvars;
 close all;
