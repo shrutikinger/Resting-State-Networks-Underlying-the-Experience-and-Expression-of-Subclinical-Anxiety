@@ -14,10 +14,8 @@
 % OUTPUT:
 %   - Figure replicating Figure 2A
 %
-% AUTHOR: Shruti Kinger <shrutik@iiitd.ac.in>
 % DATE:  24 September 2026
-% MANUSCRIPT: 
-% -------------------------------------------------------------------------
+
 clearvars 
 clc
 load ratings_allCond.mat
