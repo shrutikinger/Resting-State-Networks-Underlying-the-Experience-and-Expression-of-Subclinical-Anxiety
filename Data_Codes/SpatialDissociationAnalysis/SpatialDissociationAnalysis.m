@@ -11,10 +11,7 @@
 % OUTPUT:
 %   - Eucledian distance b/w Microsystem A and B, B and C, and A and C
 %
-% AUTHOR: Shruti Kinger <shrutik@iiitd.ac.in>
 % DATE: 24 September 2026
-% MANUSCRIPT: 
-% -------------------------------------------------------------------------
 
 
 clearvars
