@@ -1,7 +1,9 @@
 function sum_auc = calculateAUC(signal,  thr)
+    % calculate_and_plot_auc calculates the total area under the curve (AUC) for SCR data
+    % and plots the interpolated signal with the AUC areas highlighted.
     %
     % Inputs:
-    %   signal - the SCR data signal (vector
+    %   signal - the SCR data signal (vector)
     %   thr - the threshold for SCR onset (scalar)
     %
     % Output:
@@ -23,7 +25,7 @@ function sum_auc = calculateAUC(signal,  thr)
         idx1 = find(signal(start_idx:end) >= thr, 1) + start_idx - 1;
 
         if isempty(idx1)
-            plot(signal, 'ko', 'MarkerSize', 4)
+            % plot(signal, 'ko', 'MarkerSize', 4)
             break;
         end
 
@@ -41,19 +43,15 @@ function sum_auc = calculateAUC(signal,  thr)
         % Indices from onset to offset
         range_indices = idx1:end_idx;
         scr = signal(range_indices);
-      
+       
 
         % Interpolation
-        xx = linspace(idx1, end_idx, 2000); 
-    
-
-        %  Skip segments with only one value
-        if length(scr) == 1
-            start_idx = end_idx + 1;  % Move to next segment
-            continue;                 % Skip interpolation and AUC calculation
-        end
-        yy = spline(range_indices, scr, xx); % Get y values for the above xx
+        xx = linspace(idx1, end_idx, 2000); % Fine-grained x spacing for interpolation
+       
+         
         
+        yy = spline(range_indices, scr, xx);
+        yy(yy < thr) = thr;
 
         % yline(thr, '--r', 'LineWidth', 2);
         hold on
@@ -84,17 +82,19 @@ function sum_auc = calculateAUC(signal,  thr)
             xarea = xx(idxAUC1:idxAUC2);
             yarea = yy(idxAUC1:idxAUC2);
 
-            plot(xarea(1), yarea(1), 'og', 'MarkerSize', 5, 'MarkerFaceColor', 'g');  % Mark start point
-            plot(xarea(end), yarea(end), 'or', 'MarkerSize', 5, 'MarkerFaceColor', 'r');  % Mark end point
-
-            % Shade the area under the curve
-            y2 = ones(size(xarea)) * thr;  % Y-line values (threshold)
-            fill([xarea, fliplr(xarea)], [y2, fliplr(yarea)], 'g', 'EdgeColor', 'none', 'FaceAlpha', 0.2);
-
            
+
+            plot(xarea(1), yarea(1), 'og', 'MarkerFaceColor','g');
+            plot(xarea(end), yarea(end), 'or', 'MarkerFaceColor','r');
+
+
+
+            y2 = thr*ones(size(xarea));
+            fill([xarea, fliplr(xarea)], [y2, fliplr(yarea)], 'g', 'EdgeColor', 'none', 'FaceAlpha', 0.2);
 
             % Calculate AUC for the shaded area
             AUC = trapz(xarea, yarea);
+           
             auc_list = [auc_list, AUC];  % Store AUC in the list
 
             % Update area_start_idx for next segment
@@ -107,17 +107,18 @@ function sum_auc = calculateAUC(signal,  thr)
 
     sum_auc = sum(auc_list);  % Sum of all calculated AUCs
 
+                % Plot settings
+    xlim([1 length(signal)])
+  
+    % Setting x ticks
     num_seconds = 5;  % Number of seconds represented in the data
-    xtick_positions = linspace(1, length(signal), num_seconds + 1);
-    xtick_positions = unique(xtick_positions);  % ensure strictly increasing
+    xtick_positions = linspace(1, length(signal), num_seconds + 1);  % Tick positions
+    xtick_labels = arrayfun(@num2str, 0:num_seconds, 'UniformOutput', false);  % Tick labels as strings
+    xticks(xtick_positions);
+    xticklabels(xtick_labels);
 
-    if numel(xtick_positions) > 1
-        xticks(xtick_positions);
-        xticklabels(arrayfun(@num2str, 0:length(xtick_positions)-1, 'UniformOutput', false));
-    end
-
+    % Additional plot settings
     set(gca, 'TickDir', 'out');
-    
 
    
 end
